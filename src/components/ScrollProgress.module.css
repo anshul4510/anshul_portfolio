@@ -1,0 +1,69 @@
+.hudContainer {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  background-color: rgba(247, 244, 236, 0.85);
+  backdrop-filter: blur(8px);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 576px) {
+  .hudContainer {
+    display: none; /* Hide on small mobile screens to save header space */
+  }
+}
+
+.hudMeta {
+  display: flex;
+  justify-content: space-between;
+  width: 130px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.label {
+  font-size: 9px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 9px;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+.trackSvg {
+  width: 130px;
+  height: 52px;
+}
+
+.trackBg {
+  fill: none;
+  stroke: var(--line-faint);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trackActive {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carDot {
+  fill: var(--pine);
+  stroke: var(--bg-base);
+  stroke-width: 1;
+}

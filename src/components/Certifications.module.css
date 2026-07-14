@@ -1,0 +1,67 @@
+.certSection {
+  background-color: var(--bg-alt);
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.certCard {
+  background-color: var(--pitch-white);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-lg);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.certCard:hover {
+  border-color: var(--pine-light);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  margin-bottom: var(--spacing-md);
+}
+
+.issuerLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  font-family: var(--font-heading);
+}
+
+.dateLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-soft);
+  align-self: flex-start;
+  border-top: 1px solid var(--line-faint);
+  width: 100%;
+  padding-top: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+}

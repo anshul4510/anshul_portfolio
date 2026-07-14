@@ -1,0 +1,149 @@
+.aboutSection {
+  background-color: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.introCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.leadText {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--pine);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-heading);
+}
+
+.paragraph {
+  font-size: var(--text-base);
+  color: var(--ink-soft);
+  margin-bottom: var(--spacing-md);
+  text-align: justify;
+}
+
+.paraHighlight {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.statsCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  justify-content: center;
+}
+
+/* Card styled like a football pitch layout or math coordinate box */
+.statsCard {
+  background-color: var(--pitch-white);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xl);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Pitch Crease Corner Brackets style motif */
+.statsCard::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  border-top: 1.5px solid var(--pine);
+  border-left: 1.5px solid var(--pine);
+}
+
+.statsCard::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 1.5px solid var(--pine);
+  border-right: 1.5px solid var(--pine);
+}
+
+.cardCoords {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--terracotta);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.statItem {
+  margin-bottom: var(--spacing-md);
+}
+
+.statItem:last-child {
+  margin-bottom: 0;
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.statValue {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--font-heading);
+}
+
+.statSub {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--chalk-blue);
+}
+
+/* Off-duty note */
+.asideBox {
+  background-color: rgba(31, 92, 78, 0.04);
+  border-left: 3px solid var(--pine);
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.asideTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--pine);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+}
+
+.asideText {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: 0;
+}

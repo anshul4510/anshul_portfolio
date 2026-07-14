@@ -1,0 +1,169 @@
+.footer {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--line-medium);
+  padding-top: var(--spacing-3xl);
+  padding-bottom: var(--spacing-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Checkered flag corner pattern */
+.checkeredCorner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.checkeredSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .footerGrid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.connectCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-heading);
+}
+
+.desc {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  max-width: 450px;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.emailCard {
+  background-color: var(--pitch-white);
+  border: 1px solid var(--line-medium);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.emailText {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+.copyBtn {
+  background-color: var(--pine);
+  color: var(--bg-base);
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+}
+
+.copyBtn:hover {
+  background-color: var(--terracotta);
+}
+
+.phoneLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.phoneVal {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .linksCol {
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.socialRow {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.socialLink {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-medium);
+  background-color: var(--pitch-white);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+}
+
+.socialLink:hover {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+
+.credits {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-soft);
+  opacity: 0.5;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .credits {
+    text-align: right;
+  }
+}
+
+.creditsStrong {
+  color: var(--pine);
+  font-weight: 600;
+}

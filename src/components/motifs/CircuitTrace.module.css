@@ -1,0 +1,31 @@
+.traceContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.traceSvg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+
+.tracePath {
+  fill: none;
+  stroke: var(--pine-light);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.traceNode {
+  fill: var(--bg-base);
+  stroke: var(--pine-light);
+  stroke-width: 1.5px;
+  opacity: 0.2;
+}

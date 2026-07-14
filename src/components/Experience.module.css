@@ -1,0 +1,166 @@
+.experienceSection {
+  background-color: var(--bg-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.timelineContainer {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) 0;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-3xl);
+  position: relative;
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .timelineItem {
+    grid-template-columns: 40px 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+.traceCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.nodeMarker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--bg-base);
+  border: 2px solid var(--terracotta);
+  z-index: 5;
+  margin-top: 10px;
+  position: relative;
+}
+
+.nodeMarkerActive {
+  background-color: var(--terracotta);
+}
+
+.verticalLine {
+  position: absolute;
+  top: 24px;
+  bottom: -48px;
+  width: 1px;
+  background-color: var(--line-medium);
+  z-index: 1;
+}
+
+.timelineItem:last-child .verticalLine {
+  display: none;
+}
+
+/* Custom angled circuit traces for larger screens */
+.circuitTrace {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: calc(100% + var(--spacing-3xl) - 24px);
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .circuitTrace {
+    display: none; /* Degrade to basic straight line on mobile */
+  }
+}
+
+.cardContent {
+  background-color: var(--pitch-white);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Pitch grid bracket detail on hover */
+.cardContent:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pine-light);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  border-bottom: 1.5px solid var(--line-faint);
+  padding-bottom: var(--spacing-sm);
+}
+
+.roleTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.companyName {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-heading);
+}
+
+.periodLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--terracotta);
+  background-color: rgba(219, 107, 59, 0.05);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.locationLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.bulletList {
+  list-style: none;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: var(--spacing-lg);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  margin-bottom: var(--spacing-sm);
+  text-align: justify;
+}
+
+.bulletItem:last-child {
+  margin-bottom: 0;
+}
+
+/* Customized list bullet symbol: mathematical arrow or small circuit dot */
+.bulletItem::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--pine);
+  font-weight: bold;
+}

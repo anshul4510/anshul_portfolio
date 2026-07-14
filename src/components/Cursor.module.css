@@ -1,0 +1,68 @@
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--pine);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background-color: var(--terracotta);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+}
+
+/* Crosshair Reticle lines */
+.crosshairLine {
+  position: absolute;
+  background-color: var(--pine);
+  opacity: 0.5;
+}
+
+.crosshairLineH {
+  width: 8px;
+  height: 1px;
+}
+
+.crosshairLineV {
+  width: 1px;
+  height: 8px;
+}
+
+/* Label text next to the cursor when hovering */
+.cursorLabel {
+  position: absolute;
+  left: 28px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--terracotta);
+  background-color: var(--bg-base);
+  padding: 1px 4px;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Hide custom cursor on touch devices */
+@media (pointer: coarse) {
+  .cursorRing,
+  .cursorDot {
+    display: none !important;
+  }
+}

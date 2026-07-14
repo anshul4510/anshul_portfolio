@@ -1,0 +1,202 @@
+.skillsSection {
+  background-color: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.graphPaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Constellation Row */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .row {
+    grid-template-columns: 1fr 120px 1fr;
+  }
+}
+
+.cardContainer {
+  width: 100%;
+}
+
+.leftAlign {
+  text-align: left;
+}
+
+@media (min-width: 992px) {
+  .leftAlign {
+    text-align: right;
+  }
+}
+
+.rightAlign {
+  text-align: left;
+}
+
+/* Connector SVGs */
+.connectorCol {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 80px;
+}
+
+@media (max-width: 991px) {
+  .connectorCol {
+    display: none; /* Hide on mobile/tablet */
+  }
+}
+
+.connectorSvg {
+  width: 100px;
+  height: 80px;
+  overflow: visible;
+}
+
+.connectorPath {
+  fill: none;
+  stroke: var(--pine-light);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.connectorNode {
+  fill: var(--terracotta);
+  stroke: var(--bg-alt);
+  stroke-width: 2;
+}
+
+/* Skill Card details */
+.skillCard {
+  background-color: var(--pitch-white);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.skillCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pine-light);
+}
+
+/* Pitch corner marks inside skill cards */
+.skillCard::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid var(--terracotta);
+  border-left: 1px solid var(--terracotta);
+}
+
+.skillCard::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid var(--terracotta);
+  border-right: 1px solid var(--terracotta);
+}
+
+.categoryTitle {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--pine);
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-heading);
+}
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+@media (min-width: 992px) {
+  .leftAlign .skillsList {
+    justify-content: flex-end;
+  }
+}
+
+.skillBadge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  background-color: var(--bg-base);
+  border: 1px solid var(--line-faint);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.skillBadge:hover {
+  color: var(--pine);
+  background-color: rgba(31, 92, 78, 0.05);
+  border-color: var(--pine-light);
+}
+
+/* Mobile connector line down the side */
+.mobileSpine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 1px;
+  background-color: var(--line-medium);
+  z-index: 1;
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .mobileSpine {
+    display: block;
+  }
+  .skillCard {
+    margin-left: var(--spacing-xl);
+    position: relative;
+  }
+  .skillCard::before {
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 1px;
+    border: none;
+    background-color: var(--line-medium);
+  }
+}

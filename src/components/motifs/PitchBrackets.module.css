@@ -1,0 +1,38 @@
+.pitchContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.pitchSvg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+
+.bracketPath {
+  fill: none;
+  stroke: var(--pine-light);
+  stroke-width: 2px;
+  stroke-linecap: square;
+}
+
+.centerCircle {
+  fill: none;
+  stroke: var(--chalk-blue);
+  stroke-width: 1px;
+  opacity: 0.1;
+  stroke-dasharray: 4 4;
+}
+
+.centerLine {
+  stroke: var(--chalk-blue);
+  stroke-width: 1px;
+  opacity: 0.1;
+  stroke-dasharray: 4 4;
+}
