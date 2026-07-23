@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pineBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F5C4E" />
+      <stop offset="100%" stop-color="#133D34" />
+    </linearGradient>
+    <linearGradient id="terraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E27D51" />
+      <stop offset="100%" stop-color="#D96B3B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Tile -->
+  <rect width="512" height="512" rx="128" fill="url(#pineBg)" />
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="none" stroke="#3F8C74" stroke-width="4" opacity="0.4" />
+
+  <!-- Optically Centered AN Monogram (Center = 256, 256) -->
+  <g>
+    <!-- A Left Stem -->
+    <path d="M 112 388 L 210 124 H 254 L 156 388 Z" fill="#F7F4EC" />
+
+    <!-- A Crossbar (Terracotta Accent) -->
+    <path d="M 146 288 H 262 V 324 H 133 Z" fill="url(#terraGrad)" />
+
+    <!-- N Left Stem / A Right Joint -->
+    <path d="M 238 124 H 280 L 358 318 V 124 H 400 V 388 H 358 L 280 194 V 388 H 238 Z" fill="#F7F4EC" />
+
+    <!-- Terracotta Corner Accent on N -->
+    <path d="M 358 124 H 400 V 166 Z" fill="url(#terraGrad)" />
+  </g>
+</svg>

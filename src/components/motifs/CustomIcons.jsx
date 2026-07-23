@@ -38,3 +38,5 @@ export function LinkedinIcon({ size = 18, ...props }) {
     </svg>
   );
 }
+
+
