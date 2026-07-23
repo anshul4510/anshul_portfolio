@@ -72,13 +72,17 @@ button {
   transition: all var(--transition-normal);
 }
 
-/* Focus States for Accessibility */
+/* Focus States for Accessibility — Custom design-system rings */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: 4px;
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 1.5px var(--bg-base),
+    0 0 0 3px var(--pine);
+  border-radius: var(--radius-sm);
 }
 
 /* Layout Classes */

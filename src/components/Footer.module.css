@@ -7,6 +7,42 @@
   overflow: hidden;
 }
 
+.closingMotifContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0.6;
+}
+
+.closingMotifSvg {
+  width: 100%;
+  height: 150%;
+  transform: translateY(-20%);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(
+    to top,
+    rgba(31, 42, 36, 0.05) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Checkered flag corner pattern */
 .checkeredCorner {
   position: absolute;

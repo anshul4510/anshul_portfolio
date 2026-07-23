@@ -2,54 +2,90 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { content } from '../data/content';
+import SectionWrapper from './SectionWrapper';
 import styles from './Blogs.module.css';
 
 export default function Blogs() {
   const shouldReduceMotion = useReducedMotion();
 
-  const cardVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: shouldReduceMotion ? 0 : 25 
+  // Heading entrance with skew
+  const headingVariants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 30,
+      skewY: shouldReduceMotion ? 0 : 2,
     },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
-      transition: { 
-        duration: 0.5, 
-        ease: "easeOut" 
-      }
-    }
+      skewY: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
+
+  // Diagonal wave stagger
+  const cardVariants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 30,
+      x: shouldReduceMotion ? 0 : 15,
+      scale: shouldReduceMotion ? 1 : 0.95,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      x: 0,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
   };
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.15
-      }
-    }
+        staggerChildren: 0.12,
+      },
+    },
   };
 
   return (
-    <section className={`${styles.blogsSection} section`} id="blogs">
+    <SectionWrapper
+      id="blogs"
+      sectionIndex="06"
+      motif={null}
+      className={`${styles.blogsSection} section`}
+      vignetteBottom
+    >
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <motion.div
+          className="section-header"
+          variants={headingVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+        >
           <span className="section-label">§06 — (0, 6) KNOWLEDGE SHARING</span>
           <h2 className="section-title">Blogs &amp; Publications</h2>
-        </div>
+        </motion.div>
 
-        <motion.div 
+        <motion.div
           className={styles.grid}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true, margin: '-50px' }}
         >
           {content.blogs.map((blog) => (
-            <motion.div 
-              key={blog.id} 
+            <motion.div
+              key={blog.id}
               className={styles.blogCard}
               variants={cardVariants}
               onClick={() => window.open(blog.link, '_blank', 'noopener,noreferrer')}
@@ -79,6 +115,6 @@ export default function Blogs() {
           ))}
         </motion.div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

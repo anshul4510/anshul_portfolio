@@ -44,7 +44,7 @@
   height: 8px;
 }
 
-/* Label text next to the cursor when hovering */
+/* Offset label text next to the cursor when hovering */
 .cursorLabel {
   position: absolute;
   left: 28px;
@@ -57,6 +57,18 @@
   border-radius: var(--radius-xs);
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* Centered label inside the ring (VIEW/READ) */
+.cursorLabelCenter {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--pine);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-transform: uppercase;
 }
 
 /* Hide custom cursor on touch devices */

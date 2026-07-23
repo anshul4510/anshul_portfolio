@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Download } from 'lucide-react';
 import styles from './Nav.module.css';
 
 const navItems = [
@@ -55,6 +56,10 @@ export default function Nav() {
 
   const handleNavClick = (id) => {
     setMobileMenuOpen(false);
+    
+    // Trigger intentional target section transition scale-in
+    window.dispatchEvent(new CustomEvent('nav-section-transition', { detail: { sectionId: id } }));
+
     const element = document.getElementById(id);
     if (element) {
       const offset = 80; // height of nav + buffer
@@ -93,10 +98,11 @@ export default function Nav() {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
-                  <button
+                  <motion.button
                     onClick={() => handleNavClick(item.id)}
                     className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                     data-cursor-label="GO TO"
+                    whileTap={{ scale: 0.95 }}
                   >
                     {item.label}
                     {isActive && (
@@ -106,7 +112,7 @@ export default function Nav() {
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                  </button>
+                  </motion.button>
                 </li>
               );
             })}
@@ -138,13 +144,14 @@ export default function Nav() {
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
                   className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {item.label}
-                </button>
+                </motion.button>
               );
             })}
           </motion.div>

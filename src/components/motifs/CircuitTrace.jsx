@@ -1,14 +1,32 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import styles from './CircuitTrace.module.css';
 
 export default function CircuitTrace() {
+  const containerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Scroll-linked transforms
+  const rotate = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-1, 1]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.98, 1.02, 0.98]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.2, 0.7, 0.7, 0.2]);
+
   return (
-    <div className={styles.traceContainer} aria-hidden="true">
-      <svg 
-        className={styles.traceSvg} 
-        width="100%" 
-        height="100%" 
+    <motion.div
+      ref={containerRef}
+      className={styles.traceContainer}
+      style={{ rotate, scale, opacity }}
+      aria-hidden="true"
+    >
+      <svg
+        className={styles.traceSvg}
+        width="100%"
+        height="100%"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -31,6 +49,6 @@ export default function CircuitTrace() {
         </defs>
         <rect width="100%" height="100%" fill="url(#circuitPattern)" />
       </svg>
-    </div>
+    </motion.div>
   );
 }

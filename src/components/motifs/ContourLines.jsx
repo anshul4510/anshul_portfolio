@@ -17,6 +17,15 @@ export default function ContourLines() {
   const y3 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-120, 120]);
   const y4 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-160, 160]);
 
+  // Continuous scroll-linked rotation and opacity for richer motion
+  const rotate1 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-0.5, 0.5]);
+  const rotate2 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0.3, -0.3]);
+  const opacity1 = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.02, 0.06, 0.06, 0.02]);
+  const opacity2 = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.03, 0.08, 0.08, 0.03]);
+  const opacity3 = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.04, 0.1, 0.1, 0.04]);
+  const opacity4 = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.06, 0.14, 0.14, 0.06]);
+  const x1 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-15, 15]);
+
   return (
     <div ref={containerRef} className={styles.contourContainer}>
       <svg
@@ -28,33 +37,33 @@ export default function ContourLines() {
       >
         {/* Layer 1: Lowest elevation / Ridge outline (very subtle) */}
         <motion.path
-          style={{ y: y1 }}
+          style={{ y: y1, rotate: rotate1, x: x1 }}
           className={styles.contourPath}
-          strokeOpacity={0.04}
+          strokeOpacity={opacity1}
           d="M-50,650 C250,550 450,750 750,600 C1050,450 1250,750 1500,680"
         />
         
         {/* Layer 2: Medium-low */}
         <motion.path
-          style={{ y: y2 }}
+          style={{ y: y2, rotate: rotate2 }}
           className={styles.contourPath}
-          strokeOpacity={0.06}
+          strokeOpacity={opacity2}
           d="M-50,500 C200,420 400,620 700,480 C1000,340 1200,620 1500,530"
         />
 
         {/* Layer 3: Median */}
         <motion.path
-          style={{ y: y3 }}
+          style={{ y: y3, rotate: rotate1 }}
           className={styles.contourPath}
-          strokeOpacity={0.08}
+          strokeOpacity={opacity3}
           d="M-50,350 C180,280 350,480 650,360 C950,240 1150,480 1500,380"
         />
 
         {/* Layer 4: High ridge */}
         <motion.path
-          style={{ y: y4 }}
+          style={{ y: y4, rotate: rotate2 }}
           className={styles.contourPath}
-          strokeOpacity={0.11}
+          strokeOpacity={opacity4}
           d="M-50,200 C150,150 300,350 600,240 C900,130 1100,350 1500,230"
         />
 

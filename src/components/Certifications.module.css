@@ -22,7 +22,10 @@
   padding: var(--spacing-lg);
   position: relative;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  transition:
+    border-color var(--transition-normal),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform var(--transition-normal);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -30,11 +33,25 @@
 
 .certCard:hover {
   border-color: var(--pine-light);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow:
+    0 4px 14px rgba(31, 42, 36, 0.06),
+    0 10px 36px rgba(31, 42, 36, 0.1),
+    inset 0 0 16px rgba(31, 92, 78, 0.03);
 }
 
 .cardHeader {
   margin-bottom: var(--spacing-md);
+}
+
+.sealBadge {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .issuerLabel {

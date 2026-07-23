@@ -46,6 +46,7 @@
   line-height: 1.05;
   color: var(--ink);
   margin-bottom: var(--spacing-lg);
+  perspective: 600px;
 }
 
 .accentText {
@@ -108,7 +109,7 @@
   border-color: var(--ink);
 }
 
-/* Fibonacci spiral decoration */
+/* 3D Terrain / Fibonacci spiral container */
 .spiralContainer {
   display: flex;
   justify-content: center;
@@ -116,6 +117,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
+  will-change: transform;
 }
 
 @media (max-width: 991px) {
@@ -143,7 +145,7 @@
   fill: none;
 }
 
-/* Scroll Cue */
+/* Animated Scroll Cue */
 .scrollCue {
   position: absolute;
   bottom: var(--spacing-lg);
@@ -153,14 +155,9 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-xs);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0.6;
   cursor: pointer;
   z-index: 2;
+  opacity: 0.7;
   transition: opacity var(--transition-normal);
 }
 
@@ -168,21 +165,6 @@
   opacity: 1;
 }
 
-.scrollMouse {
-  width: 16px;
-  height: 28px;
-  border: 1.5px solid var(--ink-soft);
-  border-radius: 8px;
-  position: relative;
-}
-
-.scrollWheel {
-  width: 2px;
-  height: 6px;
-  background-color: var(--terracotta);
-  border-radius: 1px;
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
+.scrollLine {
+  overflow: visible;
 }

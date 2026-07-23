@@ -68,7 +68,7 @@ export const content = {
   skills: {
     languages: {
       category: "Programming Languages",
-      items: ["Python", "Java", "C++", "JavaScript", "Dart"]
+      items: ["Python", "Java", "C++", "JavaScript"]
     },
     fundamentals: {
       category: "CS Fundamentals",
@@ -76,15 +76,15 @@ export const content = {
     },
     frameworks: {
       category: "Frameworks & Web/App",
-      items: ["ReactJS", "Flutter", "Flask", "FastAPI", "Firebase", "Streamlit", "HTML", "CSS", "REST APIs", "MySQL", "Supabase", "Vite", "shadcn/ui", "React Router", "React Query"]
+      items: ["ReactJS", "Flutter", "Flask", "FastAPI", "Streamlit", "Firebase", "Supabase", "MySQL", "PostgreSQL", "REST APIs", "HTML", "Tailwind CSS", "TensorFlow Lite"]
     },
     aiml: {
       category: "AI/ML Systems",
-      items: ["NumPy", "Pandas", "Matplotlib", "Scikit-learn", "NLP", "Deep Learning", "Large Language Models", "LangChain", "Hugging Face", "TensorFlow Lite", "LightGBM", "FAISS", "Sentence Transformers"]
+      items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "LangChain", "Hugging Face", "MLflow", "BentoML", "Natural Language Processing", "Deep Learning", "Large Language Models", "Vector Databases"]
     },
     tools: {
       category: "Cloud & DevOps Tools",
-      items: ["AWS (Lambda, API Gateway, Rekognition, S3)", "Docker", "Git & GitHub", "Postman", "GitHub Actions (CI/CD)", "Netlify"]
+      items: ["AWS (EC2, S3, Lambda, API Gateway, IAM, Rekognition)", "Docker", "Git & GitHub", "Postman"]
     }
   },
   

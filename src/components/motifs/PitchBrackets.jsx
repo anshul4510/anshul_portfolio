@@ -1,13 +1,32 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import styles from './PitchBrackets.module.css';
 
 export default function PitchBrackets() {
+  const containerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Scroll-linked transforms
+  const rotate = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0.5, -0.5]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.15, 0.5, 0.5, 0.15]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.99, 1.01, 0.99]);
+
   return (
-    <div className={styles.pitchContainer} aria-hidden="true">
-      <svg 
-        className={styles.pitchSvg} 
-        width="100%" 
-        height="100%" 
+    <motion.div
+      ref={containerRef}
+      className={styles.pitchContainer}
+      style={{ rotate, opacity, scale }}
+      aria-hidden="true"
+    >
+      <svg
+        className={styles.pitchSvg}
+        width="100%"
+        height="100%"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -28,6 +47,6 @@ export default function PitchBrackets() {
         </defs>
         <rect width="100%" height="100%" fill="url(#bracketPattern)" />
       </svg>
-    </div>
+    </motion.div>
   );
 }

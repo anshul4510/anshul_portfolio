@@ -61,6 +61,27 @@
   z-index: 1;
 }
 
+.continuousTrace {
+  position: absolute;
+  top: 24px;
+  left: 39px;
+  width: 2px;
+  height: calc(100% - 24px);
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .continuousTrace {
+    left: 19px;
+  }
+}
+
+.highlightNum {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--pine);
+}
+
 .timelineItem:last-child .verticalLine {
   display: none;
 }
