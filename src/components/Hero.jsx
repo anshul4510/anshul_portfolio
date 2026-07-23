@@ -238,18 +238,20 @@ export default function Hero() {
           </motion.div>
 
           {/* Hero Right: 3D Terrain (desktop) or Flat Spiral (mobile/fallback) */}
-          <motion.div
-            className={styles.spiralContainer}
-            style={{ y: spiralY, scale: spiralScale }}
-          >
-            {!isMobile && !shouldReduceMotion ? (
-              <Suspense fallback={<FlatSpiralFallback />}>
-                <HeroTerrain />
-              </Suspense>
-            ) : (
-              <FlatSpiralFallback />
-            )}
-          </motion.div>
+          {!isMobile && (
+            <motion.div
+              className={styles.spiralContainer}
+              style={{ y: spiralY, scale: spiralScale }}
+            >
+              {!shouldReduceMotion ? (
+                <Suspense fallback={<FlatSpiralFallback />}>
+                  <HeroTerrain />
+                </Suspense>
+              ) : (
+                <FlatSpiralFallback />
+              )}
+            </motion.div>
+          )}
         </div>
       </div>
 
